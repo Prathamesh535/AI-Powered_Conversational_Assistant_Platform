@@ -1,0 +1,24 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netcoreapp3.1</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Azure.AI.Language.QuestionAnswering" Version="1.1.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\Infra\C360.AI.Infra.Contracts\COE.AI.Infra.Contracts.csproj" />
+    <ProjectReference Include="..\..\COE.AI.Services.Core\COE.AI.Services.Core.csproj" />
+  </ItemGroup>
+
+  <!-- 
+  This PropertyGroup is required because of a bug that adds the KeyVault 1.0.0 package as an indirect
+  dependency from Azure.Storage.Common. More info: https://github.com/Azure/azure-storage-net/issues/834
+  -->
+  <PropertyGroup>
+    <NoWarn>$(NoWarn);NU1701</NoWarn>
+  </PropertyGroup>
+
+</Project>

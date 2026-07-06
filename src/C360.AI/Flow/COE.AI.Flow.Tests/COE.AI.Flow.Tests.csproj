@@ -1,0 +1,44 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netcoreapp3.1</TargetFramework>
+
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="appsettings.json" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="appsettings.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <ItemGroup>
+	<PackageReference Include="Microsoft.Bot.Builder.Integration.AspNet.Core" Version="4.17.1" />
+	<PackageReference Include="Microsoft.Bot.Builder.Integration.ApplicationInsights.Core" Version="4.17.1" />
+	<PackageReference Include="Microsoft.Bot.Builder.Azure.Blobs" Version="4.17.1" />
+	<PackageReference Include="Microsoft.Bot.Builder.ApplicationInsights" Version="4.17.1" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="6.0.0" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.2.0" />
+    <PackageReference Include="Moq" Version="4.18.1" />
+    <PackageReference Include="MSTest.TestAdapter" Version="2.2.7" />
+    <PackageReference Include="MSTest.TestFramework" Version="2.2.7" />
+    <PackageReference Include="coverlet.collector" Version="1.2.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Bot\C360.AI.Bot\C360.AI.Bot.csproj" />
+    <ProjectReference Include="..\..\Common\Flow\COE.AI.Common.Flow.Executors\COE.AI.Flow.Core.csproj" />
+    <ProjectReference Include="..\..\Common\Flow\COE.AI.Common.Flow.Models\COE.AI.Flow.Models.csproj" />
+    <ProjectReference Include="..\..\Infra\COE.AI.Infra.Caching\COE.AI.Infra.Caching.csproj" />
+    <ProjectReference Include="..\..\Services\COE.AI.Services.Core\COE.AI.Services.Core.csproj" />
+    <ProjectReference Include="..\COE.AI.Flow.Contracts\COE.AI.Flow.Contracts.csproj" />
+    <ProjectReference Include="..\Conversation\COE.AI.Flow.Conversation\COE.AI.Flow.Conversation.csproj" />
+    <ProjectReference Include="..\Data\COE.AI.Flow.Data.Static\COE.AI.Flow.Data.Static.csproj" />
+    <ProjectReference Include="..\Steps\COE.AI.Flow.Steps.ApiRequest\COE.AI.Flow.Steps.ApiRequest.csproj" />
+  </ItemGroup>
+
+</Project>

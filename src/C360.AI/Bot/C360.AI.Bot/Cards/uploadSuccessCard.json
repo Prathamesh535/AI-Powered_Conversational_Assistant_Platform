@@ -1,0 +1,63 @@
+﻿// These JSON data are used by Adaptive Cards
+
+{
+  "type": "AdaptiveCard",
+  "body": [
+    {
+      "type": "TextBlock",
+      "size": "Medium",
+      "weight": "Bolder",
+      "text": "${message}"
+    },
+    {
+      "type": "TextBlock",
+      "weight": "Bolder",
+      "text": "${actionHint}",
+      "wrap": true
+    },
+    {
+      "type": "ColumnSet",
+      "columns": [
+        {
+          "type": "Column",
+          "items": [
+            {
+              "type": "Image",
+              "style": "Person",
+              "url": "https://icon-library.com/images/37-512_6591.png",
+              "size": "Small",
+              "selectAction": {
+                "type": "Action.OpenUrl",
+                "url": "${url}"
+              }
+            }
+          ],
+          "width": "auto"
+        },
+        {
+          "type": "Column",
+          "items": [
+            {
+              "type": "TextBlock",
+              "weight": "Lighter",
+              "text": "${name}",
+              "wrap": true,
+              "selectAction": {
+                "type": "Action.OpenUrl",
+                "url": "${url}"
+              }
+            }
+          ],
+          "width": "stretch"
+        }
+      ]
+    }
+  ],
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "version": "1.1",
+  "cardType": "fileUploadSuccess",
+  "selectAction": {
+    "type": "Action.OpenUrl",
+    "url": "${url}"
+  }
+}

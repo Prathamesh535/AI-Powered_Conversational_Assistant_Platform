@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>netcoreapp3.1</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Flow\Data\COE.AI.Flow.Data.Static\COE.AI.Flow.Data.Static.csproj" />
+    <ProjectReference Include="..\Flow\Repository\COE.AI.Flow.Repository\COE.AI.Flow.Repository.csproj" />
+    <ProjectReference Include="..\Infra\COE.AI.Infra.Models\COE.AI.Infra.Models.csproj" />
+  </ItemGroup>
+
+</Project>

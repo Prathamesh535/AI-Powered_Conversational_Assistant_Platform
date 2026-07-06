@@ -1,0 +1,9 @@
+{
+  "modelPath": "C:\\Users\\greeta.j\\source\\repo\\GG-AI-BOT\\gg-ai-bot-handover\\gg-ai-bot\\src\\C360.AI\\Bot\\C360.AI.Bot\\model",
+  "snapshotPath": "C:\\Users\\greeta.j\\source\\repo\\GG-AI-BOT\\gg-ai-bot-handover\\gg-ai-bot\\src\\C360.AI\\Bot\\C360.AI.Bot\\generated\\orchestrator.blu",
+  "dataSources": {
+    "hierarchical": false,
+    "inputs": [],
+    "path": ""
+  }
+}

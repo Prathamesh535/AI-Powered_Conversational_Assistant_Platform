@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\Common\COE.AI.Common.Exceptions\COE.AI.Common.Exceptions.csproj" />
+    <ProjectReference Include="..\..\COE.AI.Flow.Contracts\COE.AI.Flow.Contracts.csproj" />
+    <ProjectReference Include="..\COE.AI.Flow.Steps.ApiRequest\COE.AI.Flow.Steps.ApiRequest.csproj" />
+    <ProjectReference Include="..\COE.AI.Flow.Steps.FileUpload\COE.AI.Flow.Steps.FileUpload.csproj" />
+    <ProjectReference Include="..\COE.AI.Flow.Steps.TemplateGeneration\COE.AI.Flow.Steps.TemplateGeneration.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,19 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <AssemblyName>COE.AI.Infra.Core</AssemblyName>
+    <RootNamespace>COE.AI.Infra.Core</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Azure.Storage.Blobs" Version="12.15.0" />
+    <PackageReference Include="Microsoft.Bot.Builder" Version="4.17.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Common\COE.AI.Common.Models\COE.AI.Common.Models.csproj" />
+    <ProjectReference Include="..\C360.AI.Infra.Contracts\COE.AI.Infra.Contracts.csproj" />
+  </ItemGroup>
+
+</Project>

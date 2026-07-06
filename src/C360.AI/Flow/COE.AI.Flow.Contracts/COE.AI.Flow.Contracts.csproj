@@ -1,0 +1,19 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="AutoMapper" Version="11.0.1" />
+    <PackageReference Include="Microsoft.Bot.Builder" Version="4.17.1" />
+    <PackageReference Include="Microsoft.Bot.Builder.Dialogs" Version="4.17.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Common\COE.AI.Common.Models\COE.AI.Common.Models.csproj" />
+    <ProjectReference Include="..\..\Common\Flow\COE.AI.Common.Flow.Models\COE.AI.Flow.Models.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,18 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="AdaptiveCards.Templating" Version="1.4.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Common\COE.AI.Common.Contracts\COE.AI.Common.Contracts.csproj" />
+    <ProjectReference Include="..\..\Common\COE.AI.Common.Extensions\COE.AI.Common.Extensions.csproj" />
+    <ProjectReference Include="..\..\Infra\C360.AI.Infra.Contracts\COE.AI.Infra.Contracts.csproj" />
+    <ProjectReference Include="..\..\Infra\COE.AI.Infra.Data\COE.AI.Infra.Data.csproj" />
+  </ItemGroup>
+
+</Project>

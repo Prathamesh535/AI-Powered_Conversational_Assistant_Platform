@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="RestSharp" Version="106.15.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\Common\Flow\COE.AI.Common.Flow.Models\COE.AI.Flow.Models.csproj" />
+    <ProjectReference Include="..\..\..\Infra\COE.AI.Infra.API\COE.AI.Infra.API.csproj" />
+    <ProjectReference Include="..\..\..\Infra\COE.AI.Infra.Models\COE.AI.Infra.Models.csproj" />
+    <ProjectReference Include="..\..\COE.AI.Flow.Contracts\COE.AI.Flow.Contracts.csproj" />
+  </ItemGroup>
+
+</Project>

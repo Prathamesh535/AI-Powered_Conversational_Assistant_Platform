@@ -1,0 +1,91 @@
+name: Build and deploy ASP.Net Core app to Azure Web App
+on:
+  push:
+    branches:
+      - master
+      - dev
+      - uat
+      - prod
+  pull_request:
+    branches:
+      - dev
+      - uat
+      - prod
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  DOTNET_VERSION: '7.0.100'
+jobs:
+  build:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory:  ./src/C360.AI/Bot/C360.AI.Bot
+        
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v3
+
+      - name: Set up .NET Core
+        uses: actions/setup-dotnet@v1
+        with:
+          dotnet-version: ${{env.DOTNET_VERSION}}
+          include-prerelease: true
+
+      - name: Build with dotnet
+        run: dotnet build --configuration Release
+
+      # - name: Run Tests
+      #   run: dotnet test --configuration Release --no-build
+
+      - name: dotnet publish
+        run: dotnet publish -c Release -o ${{env.DOTNET_ROOT}}/myapp
+
+      - name: Upload artifact for deployment job
+        uses: actions/upload-artifact@v3
+        with:
+          name: .net-app
+          path:  ${{env.DOTNET_ROOT}}/myapp
+  deploy_dev:
+    name: Deploy to Development Environment
+    needs: build
+    if: github.ref == 'refs/heads/dev'
+    runs-on: windows-latest
+    environment: dev
+    steps:
+      - uses: actions/checkout@v2
+      - uses: ./.github/actions/deploy/
+        with:
+          app-name:  'ggchatbotwebapp'
+          image-tag: dev
+          slot-name: Production
+          publishing-profile: ${{ secrets.AZURE_WEB_APP_PUBLISHING_PROFILE }}
+  deploy_uat:
+    name: Deploy to User Acceptance Testing Environment
+    needs: build
+    if: github.ref == 'refs/heads/uat'
+    runs-on: windows-latest
+    environment: uat
+    steps:
+      - uses: actions/checkout@v2
+      - uses: ./.github/actions/deploy/
+        with:
+          app-name:  'c360-bot-uat'
+          image-tag: uat
+          slot-name: production
+          publishing-profile: ${{ secrets.AZURE_WEB_APP_PUBLISHING_PROFILE }}
+  deploy_prod:
+    name: Deploy to Production Environment
+    needs: build
+    if: github.ref == 'refs/heads/prod'
+    runs-on: windows-latest
+    environment: prod
+    steps:
+      - uses: actions/checkout@v2
+      - uses: ./.github/actions/deploy/
+        with:
+          app-name:  'ggbot-prod'
+          image-tag: prod
+          slot-name: production
+          publishing-profile: ${{ secrets.AZURE_WEB_APP_PUBLISHING_PROFILE }}

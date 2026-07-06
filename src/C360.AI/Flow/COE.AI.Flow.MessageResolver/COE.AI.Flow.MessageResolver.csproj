@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Folder Include="Contracts\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Bot.Builder" Version="4.14.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Infra\C360.AI.Infra.Contracts\COE.AI.Infra.Contracts.csproj" />
+    <ProjectReference Include="..\..\Infra\COE.AI.Infra.Models\COE.AI.Infra.Models.csproj" />
+    <ProjectReference Include="..\COE.AI.Flow.Contracts\COE.AI.Flow.Contracts.csproj" />
+  </ItemGroup>
+
+</Project>

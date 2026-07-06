@@ -1,0 +1,96 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+	<PropertyGroup>
+		<TargetFramework>netcoreapp3.1</TargetFramework>
+		<LangVersion>latest</LangVersion>
+		<AssemblyName>C360.AI.Bot</AssemblyName>
+		<RootNamespace>C360.AI.Bot</RootNamespace>
+	</PropertyGroup>
+
+	<PropertyGroup>
+		<DisableFastUpToDateCheck>true</DisableFastUpToDateCheck>
+	</PropertyGroup>
+
+	<PropertyGroup>
+		<TasksTargetsImported>true</TasksTargetsImported>
+	</PropertyGroup>
+
+	<Import Project="Tasks.targets" Condition=" '$(TasksTargetsImported)' == '' " />
+
+	<ItemGroup>
+		<Compile Remove="generated\**" />
+		<Compile Remove="model\**" />
+		<Content Remove="generated\**" />
+		<Content Remove="model\**" />
+		<EmbeddedResource Remove="generated\**" />
+		<EmbeddedResource Remove="model\**" />
+		<None Remove="generated\**" />
+		<None Remove="model\**" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="AdaptiveCards.Templating" Version="1.4.0" />
+		<PackageReference Include="Azure.Storage.Blobs" Version="12.15.0" />
+		<PackageReference Include="Microsoft.AspNet.WebApi.Client" Version="5.2.7" />
+		<PackageReference Include="Microsoft.AspNetCore.Mvc.NewtonsoftJson" Version="3.1.1" />
+		<PackageReference Include="Microsoft.Bot.Builder" Version="4.17.1" />
+		<PackageReference Include="Microsoft.Bot.Builder.Integration.AspNet.Core" Version="4.17.1" />
+		<PackageReference Include="Microsoft.Bot.Builder.Azure.Blobs" Version="4.17.1" />
+		<PackageReference Include="Microsoft.Bot.Builder.ApplicationInsights" Version="4.17.1" />
+		<PackageReference Include="Microsoft.Bot.Builder.Dialogs" Version="4.17.1" />
+		<PackageReference Include="Microsoft.Bot.Builder.Integration.ApplicationInsights.Core" Version="4.17.1" />
+		<PackageReference Include="Microsoft.Bot.Builder.Testing" Version="4.17.1" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore" Version="3.1.21" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="3.1.21" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="3.1.21">
+			<PrivateAssets>all</PrivateAssets>
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+		</PackageReference>
+		<PackageReference Include="Microsoft.Recognizers.Text.DataTypes.TimexExpression" Version="1.4.0" />
+		<PackageReference Include="Moq" Version="4.16.1" />
+		<PackageReference Include="NUnit" Version="3.13.2" />
+		<PackageReference Include="System.Memory.Data" Version="6.0.0" />
+		<PackageReference Include="xunit" Version="2.4.1" />
+		<PackageReference Include="xunit.extensibility.core" Version="2.4.1" />
+		<PackageReference Include="xunit.runner.visualstudio" Version="2.4.3">
+			<PrivateAssets>all</PrivateAssets>
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+		</PackageReference>
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\..\C360.Services.Core\C360.Services.Core.csproj" />
+		<ProjectReference Include="..\..\Common\COE.AI.Common.Extensions\COE.AI.Common.Extensions.csproj" />
+		<ProjectReference Include="..\..\Common\COE.AI.Common.Models\COE.AI.Common.Models.csproj" />
+		<ProjectReference Include="..\..\Common\Flow\COE.AI.Common.Flow.Executors\COE.AI.Flow.Core.csproj" />
+		<ProjectReference Include="..\..\Flow\COE.AI.Flow.Contracts\COE.AI.Flow.Contracts.csproj" />
+		<ProjectReference Include="..\..\Flow\Conversation\COE.AI.Flow.Conversation\COE.AI.Flow.Conversation.csproj" />
+		<ProjectReference Include="..\..\Flow\Repository\COE.AI.Flow.Repository\COE.AI.Flow.Repository.csproj" />
+		<ProjectReference Include="..\..\Flow\Steps\COE.AI.Flow.Steps.FileUpload\COE.AI.Flow.Steps.FileUpload.csproj" />
+		<ProjectReference Include="..\..\Flow\Steps\COE.AI.Flow.Steps.TemplateGeneration\COE.AI.Flow.Steps.TemplateGeneration.csproj" />
+		<ProjectReference Include="..\..\Infra\C360.AI.Infra.Contracts\COE.AI.Infra.Contracts.csproj" />
+		<ProjectReference Include="..\..\Infra\C360.AI.Infra.Logging\C360.AI.Infra.Logging.csproj" />
+		<ProjectReference Include="..\..\Infra\COE.AI.Infra.API\COE.AI.Infra.API.csproj" />
+		<ProjectReference Include="..\..\Infra\COE.AI.Infra.Caching\COE.AI.Infra.Caching.csproj" />
+		<ProjectReference Include="..\..\Infra\COE.AI.Infra.Data\COE.AI.Infra.Data.csproj" />
+		<ProjectReference Include="..\..\Services\Azure\COE.AI.Services.Azure.LUIS\COE.AI.Services.Azure.LanguageService.csproj" />
+		<ProjectReference Include="..\..\Services\Azure\COE.AI.Services.Azure.QnA\COE.AI.Services.Azure.FAQ.csproj" />
+		<ProjectReference Include="..\..\Services\COE.AI.Services.Core\COE.AI.Services.Core.csproj" />
+		<ProjectReference Include="..\..\Services\COE.AI.Services.Logging\COE.AI.Services.Logging.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Content Update="appsettings.json">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</Content>
+	</ItemGroup>
+	
+  <!-- 
+  This PropertyGroup is required because of a bug that adds the KeyVault 1.0.0 package as an indirect
+  dependency from Azure.Storage.Common. More info: https://github.com/Azure/azure-storage-net/issues/834
+  -->
+	<PropertyGroup>
+		<NoWarn>$(NoWarn);NU1701</NoWarn>
+	</PropertyGroup>
+
+</Project>

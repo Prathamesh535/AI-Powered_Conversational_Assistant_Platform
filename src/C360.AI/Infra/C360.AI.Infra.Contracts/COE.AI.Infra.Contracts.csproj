@@ -1,0 +1,20 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="AdaptiveCards.Templating" Version="1.4.0" />
+    <PackageReference Include="Azure.Storage.Blobs" Version="12.15.0" />
+	  <PackageReference Include="Microsoft.Bot.Builder" Version="4.17.1" />
+	  <PackageReference Include="StackExchange.Redis" Version="2.5.61" />
+    <PackageReference Include="System.Runtime.Caching" Version="6.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Common\COE.AI.Common.Models\COE.AI.Common.Models.csproj" />
+    <ProjectReference Include="..\COE.AI.Infra.Models\COE.AI.Infra.Models.csproj" />
+  </ItemGroup>
+
+</Project>

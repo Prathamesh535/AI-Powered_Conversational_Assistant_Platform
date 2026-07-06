@@ -1,0 +1,23 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="AutoMapper" Version="11.0.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\Flow\COE.AI.Flow.Contracts\COE.AI.Flow.Contracts.csproj" />
+    <ProjectReference Include="..\..\..\Flow\Steps\COE.AI.Flow.Steps.Core\COE.AI.Flow.Steps.Core.csproj" />
+    <ProjectReference Include="..\..\..\Infra\COE.AI.Infra.Data\COE.AI.Infra.Data.csproj" />
+    <ProjectReference Include="..\..\..\Infra\C360.AI.Infra.Contracts\COE.AI.Infra.Contracts.csproj" />
+    <ProjectReference Include="..\..\..\Services\COE.AI.Services.Core\COE.AI.Services.Core.csproj" />
+    <ProjectReference Include="..\..\..\Services\COE.AI.Services.Logging\COE.AI.Services.Logging.csproj" />
+    <ProjectReference Include="..\..\COE.AI.Common.Exceptions\COE.AI.Common.Exceptions.csproj" />
+    <ProjectReference Include="..\..\COE.AI.Common.Models\COE.AI.Common.Models.csproj" />
+  </ItemGroup>
+
+</Project>
